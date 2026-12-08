@@ -27,6 +27,14 @@ add_executable(main main.c mouse_cursor_icon.c)
 
 target_compile_definitions(main PRIVATE LV_CONF_INCLUDE_SIMPLE)
 target_link_libraries(main lvgl lvgl::examples lvgl::demos lvgl::thorvg ${SDL2_LIBRARIES} m pthread)
+
+# The UI exported from the LVGL Editor ships a CMakeLists.txt that builds a
+# `lib-ui` library. main.c finds ui/ui.h by itself, so Eclipse, which compiles
+# ui/ directly, works the same way.
+if(EXISTS ${PROJECT_SOURCE_DIR}/ui/CMakeLists.txt)
+  add_subdirectory(ui)
+  target_link_libraries(main lib-ui)
+endif()
 add_custom_target (run COMMAND ${EXECUTABLE_OUTPUT_PATH}/main DEPENDS main)
 
 if(LV_USE_DRAW_SDL)

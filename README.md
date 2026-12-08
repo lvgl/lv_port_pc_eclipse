@@ -1,16 +1,16 @@
 # Eclipse Simulator for LVGL (using SDL)
 
-The [LVGL](https://github.com/lvgl/lvgl) is written mainly for microcontrollers and embedded systems however you can run the library **on your PC** as well without any embedded hardware. The code written on PC can be simply copied when your are using an embedded system.
+The [LVGL](https://github.com/lvgl/lvgl) is written mainly for microcontrollers and embedded systems however you can run the library **on your PC** as well without any embedded hardware. The code written on PC can be simply copied when you are using an embedded system.
 
-The PC simulator is cross platform.  **Windows, Linux and OSX** are supported, however on Windows it's easier to get started with a [another simulator](https://docs.lvgl.io/latest/en/html/get-started/pc-simulator.html) project.
+The PC simulator is cross platform.  **Windows, Linux and OSX** are supported, however on Windows it's easier to get started with [another simulator](https://docs.lvgl.io/latest/en/html/get-started/pc-simulator.html) project.
 
-This project uses [Eclipse CDT](https://projects.eclipse.org/projects/tools.cdt) (as an IDE) and [SDL](https://www.libsdl.org/) =a low level driver library to open a window, and handle mouse, keyboard etc.)
+This project uses [Eclipse CDT](https://projects.eclipse.org/projects/tools.cdt) (as an IDE) and [SDL](https://www.libsdl.org/) (a low level driver library to open a window, and handle mouse, keyboard etc.)
 
 ## Get started
 
 ### Install Packages
 
-On Linux you can easiyl install it the requirements via terminal:
+On Linux you can easily install the requirements via terminal:
 ```
 sudo apt-get update && sudo apt-get install -y build-essential libsdl2-dev libsdl2-image-dev libjpeg-dev libpng-dev
 ```
@@ -52,6 +52,36 @@ The following steps can be used with CMake on a Unix-like system. This may also 
 **NOTE:** `--parallel` is supported from CMake v3.12 onwards. If you are using an older version of CMake, remove `--parallel` from the command or use the make option.
 
 6. The binary will be in `../bin/main`, and can be run by typing that command.
+
+## Use your own UI
+
+Design your UI in the [LVGL Pro Editor](https://lvgl.io/pro) and export the C
+code into the `ui/` folder. When `ui/ui.h` exists, `main.c` calls `ui_init()`
+instead of starting the widgets demo. Both Eclipse and CMake pick it up:
+Eclipse compiles the files in `ui/`, and CMake links the `lib-ui` library that
+`ui/CMakeLists.txt` builds. To show a screen, uncomment the example call in
+`main.c` and use your screen's create function:
+
+```c
+lv_screen_load(your_screen_create());
+```
+
+Run the program from the project folder, so that `"A:ui"` finds the UI's
+file-based assets.
+
+## Configuration
+
+LVGL is configured in `lv_conf.h`. Edit it and rebuild.
+
+When you create a project with the LVGL Pro Editor, you pick options, and the
+Editor overwrites `lv_conf.h` with them. It builds the file from
+[`configs/sdl.defconfig`](configs/sdl.defconfig) and the options in
+[`configs/fragments/`](configs/fragments/) (logging, monitors, asserts, redraw
+debug). It also writes the resolution you pick as `UI_HOR_RES` and
+`UI_VER_RES`, which set the window size. Without them, the window is 480 × 320.
+
+The default `lv_conf.h` is generated from `lv_conf.defaults`, which LVGL's
+release scripts use to keep it up to date.
 
 ## Docker
 1. Build the docker container

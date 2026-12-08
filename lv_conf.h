@@ -214,11 +214,11 @@
 #define LV_USE_SNAPSHOT 0
 
 /** Backend that gives the SW renderer vector graphics support. */
-#define LV_USE_THORVG 0
+#define LV_USE_THORVG 1
 
 #if LV_USE_THORVG
 /** Build the ThorVG copy shipped with LVGL instead of linking an external one. */
-#define LV_USE_THORVG_INTERNAL 1 
+#define LV_USE_THORVG_INTERNAL 1
 
 #endif /*LV_USE_THORVG*/
 
@@ -737,7 +737,7 @@
 #define LV_OBJ_STYLE_CACHE 1
 
 /** Widget names (lv_obj_set_name) */
-#define LV_USE_OBJ_NAME 0
+#define LV_USE_OBJ_NAME 1
 
 /** Widget id (lv_obj_set_id) */
 #define LV_USE_OBJ_ID 0
@@ -781,7 +781,7 @@
 #define LV_USE_OBSERVER 1
 
 /** Look up strings by ID for the selected language with lv_translation_get(). */
-#define LV_USE_TRANSLATION 0
+#define LV_USE_TRANSLATION 1
 
 /** Color filter style */
 #define LV_USE_COLOR_FILTER 0

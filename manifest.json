@@ -1,7 +1,10 @@
 {
-    "name": "Eclipse Simulator with SDL",
+    "name": "Simulator (Eclipse)",
+    "groups": [
+        "Simulator"
+    ],
     "maintainer": "LVGL",
-    "hostOperatingsystem": [
+    "host_operating_system": [
         "Linux",
         "Windows",
         "MacOS"
@@ -10,66 +13,61 @@
         "Eclipse",
         "SDL"
     ],
-    "description": "LVGL is written mainly for microcontrollers and embedded systems however you can run the library on your PC as well without any embedded hardware. The code written on PC can be simply copied when your are using an embedded system. The PC simulator is cross platform. Windows, Linux and OSX are supported, however on Windows it's easier to get started with a another simulator project. This project uses Eclipse CDT (as an IDE) and SDL =a low level driver library to open a window, and handle mouse, keyboard etc.)",
-    "shortDescription": "Eclipse-based project to run LVGL on PC.",
-    "urlToClone": "https://github.com/lvgl/lv_port_pc_eclipse",
+    "description": "LVGL is written mainly for microcontrollers and embedded systems however you can run the library on your PC as well without any embedded hardware. The code written on PC can be simply copied when you are using an embedded system. The PC simulator is cross platform. Windows, Linux and OSX are supported, however on Windows it's easier to get started with another simulator project. This project uses Eclipse CDT (as an IDE) and SDL (a low level driver library to open a window, and handle mouse, keyboard etc.)",
+    "short_description": "LVGL in an SDL window on your PC, with Eclipse CDT.",
+    "url_to_clone": "https://github.com/lvgl/lv_port_pc_eclipse",
     "logos": [
-        "https://raw.githubusercontent.com/lvgl/project-creator/master/meta/images/eclipse/logo.svg"
+        "https://static.lvgl.io/lvgl_project_creator/meta/images/eclipse/logo.svg"
     ],
-    "image": "https://raw.githubusercontent.com/lvgl/project-creator/master/meta/images/eclipse/logo.svg",
-    "branches": [
-        "release/v9.2"
-    ],
-    "tags": [
-        "master",
-        "v9.2.2"
-    ],
-    "settings": [
+    "image": "https://static.lvgl.io/lvgl_project_creator/meta/images/eclipse/logo.svg",
+    "lvgl_version": "v9.6.0",
+    "ui_folder_path": "ui",
+    "defconfig_output_path": "project.defconfig",
+    "lv_conf_output_path": "lv_conf.h",
+    "kconfig_root_path": "Kconfig",
+    "configs": [
         {
-            "type": "dropdown",
-            "label": "Color Depth",
-            "options": [
-                {
-                    "name": "16 (RGB565)",
-                    "value": "16"
-                },
-                {
-                    "name": "24 (RGB565)",
-                    "value": "24"
-                },
-                {
-                    "name": "32 (RGB565)",
-                    "value": "32"
-                }
-            ],
-            "actions": [
-                {
-                    "toReplace": "#define LV_COLOR_DEPTH \\d+",
-                    "newContent": "#define LV_COLOR_DEPTH {value}",
-                    "filePath": "lv_conf.h"
-                }
+            "name": "SDL2",
+            "description": "Window on the desktop via SDL2 with mouse and keyboard input, software rendering.",
+            "defconfigs": [
+                "configs/sdl.defconfig"
+            ]
+        }
+    ],
+    "common_options": [
+        {
+            "name": "Logging",
+            "description": "Print warnings and errors to the terminal.",
+            "defconfigs": [
+                "configs/fragments/log.defconfig"
             ]
         },
         {
-            "type": "dropdown",
-            "label": "Show performance monitor",
-            "options": [
-                {
-                    "name": "Yes",
-                    "value": "1"
-                },
-                {
-                    "name": "No",
-                    "value": "0",
-                    "default": "true"
-                }
-            ],
-            "actions": [
-                {
-                    "toReplace": " *#define LV_USE_PERF_MONITOR .*",
-                    "newContent": "    #define LV_USE_PERF_MONITOR {value}",
-                    "filePath": "lv_conf.h"
-                }
+            "name": "Performance monitor",
+            "description": "Show FPS and CPU usage on the screen.",
+            "defconfigs": [
+                "configs/fragments/perf_monitor.defconfig"
+            ]
+        },
+        {
+            "name": "Memory monitor",
+            "description": "Show used memory and fragmentation on the screen. Switches to LVGL's built-in allocator with a 4 MB heap.",
+            "defconfigs": [
+                "configs/fragments/mem_monitor.defconfig"
+            ]
+        },
+        {
+            "name": "Asserts",
+            "description": "Make LVGL halt on NULL pointers, failed allocations and invalid styles.",
+            "defconfigs": [
+                "configs/fragments/asserts.defconfig"
+            ]
+        },
+        {
+            "name": "Show redrawn areas",
+            "description": "Draw a random colored overlay on the areas LVGL redraws.",
+            "defconfigs": [
+                "configs/fragments/refr_debug.defconfig"
             ]
         }
     ]

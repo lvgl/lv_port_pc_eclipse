@@ -1,0 +1,29 @@
+# PC simulator with SDL2. The LVGL Editor merges this file and the fragments in
+# configs/fragments/ chosen in its project create (later ones win) into
+# lv_conf.h.
+
+# SDL2 provides the window, mouse and keyboard
+CONFIG_LV_USE_SDL=y
+CONFIG_LV_COLOR_FORMAT_XRGB8888=y
+
+# C standard library: no fixed heap to size on a desktop
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+
+# File system for the Editor's file-based assets: ui_init("A:ui")
+CONFIG_LV_USE_FS_STDIO=y
+CONFIG_LV_FS_STDIO_LETTER=65
+
+# Asset decoders commonly used by the Editor
+CONFIG_LV_USE_LODEPNG=y
+CONFIG_LV_USE_TINY_TTF=y
+CONFIG_LV_TINY_TTF_FILE_SUPPORT=y
+
+# Required by the C code exported from the Editor
+CONFIG_LV_USE_OBJ_NAME=y
+CONFIG_LV_USE_TRANSLATION=y
+
+# Shown when no UI is exported to ui/ yet
+CONFIG_LV_BUILD_DEMOS=y
+CONFIG_LV_USE_DEMO_WIDGETS=y

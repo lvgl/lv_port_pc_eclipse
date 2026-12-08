@@ -10,9 +10,25 @@
 #include "lvgl/examples/lv_examples.h"
 #include "lvgl/demos/lv_demos.h"
 
+/*Use the UI exported from the LVGL Editor into ui/ when it is there.
+ *Checked here, not in the build, so CMake and Eclipse behave the same.*/
+#if defined(__has_include)
+#if __has_include("ui/ui.h")
+#include "ui/ui.h"
+#define HAS_UI 1
+#endif
+#endif
+
 /*********************
  *      DEFINES
  *********************/
+/*The LVGL Editor writes the UI's resolution into lv_conf.h*/
+#ifndef UI_HOR_RES
+#define UI_HOR_RES 480
+#endif
+#ifndef UI_VER_RES
+#define UI_VER_RES 320
+#endif
 
 /**********************
  *      TYPEDEFS
@@ -61,13 +77,23 @@ int main(int argc, char **argv)
   lv_init();
 
   /*Initialize the display, and the input devices*/
-  hal_init(480, 320);
+  hal_init(UI_HOR_RES, UI_VER_RES);
 
   /*Open a demo or an example*/
   if (argc <= 1) {
+#if HAS_UI
+    /*Initialize the UI exported from the LVGL Editor. "A:ui" is the path of
+     *the file-based assets (images, fonts) relative to the working directory.*/
+    ui_init("A:ui");
+
+    /*Load one of your screens, e.g.:
+     *    lv_screen_load(screen_1_create());
+     */
+#else
 	/*If not argument if provided just a open a demo or an example.*/
     lv_demo_widgets();
 //      lv_example_chart_1();
+#endif
   } else {
 	/*Process the command line arguments and open the related demo*/
     if (!lv_demos_create(&argv[1], argc - 1)) {
